@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>قناديل الختمة</title>
 <meta name="claude:search" content="تطبيق ورد يومي لقراءة نصف جزء (حزب) من القرآن الكريم كل يوم بنص مجمع الملك فهد وخطه العثماني. كل حزب يُتمّه القارئ يضيء قنديلاً من ستين حتى تكتمل الختمة، مع شاشة ترحيب لاختيار نقطة البداية، وساعة رملية للتقدّم، وسلسلة أيام بيوم سماح، وأوسمة، وسؤال تشويقي وفائدة لكل حزب. A daily Quran khatma tracker with lanterns, streaks and reflections.">
@@ -351,8 +352,9 @@ const HZ=n=>QT[4*(n-1)],HZEND=n=>n<60?HZ(n+1)-1:6236;
 const $=id=>document.getElementById(id);
 let AY=null,FW={};
 const KEY='qanadeel-v1';
+function clean(o,d){d=d||0;if(d>4||o===null||typeof o!=='object')return undefined;const A=Array.isArray(o),r=A?[]:{};let n=0;for(const k of Object.keys(o)){if(++n>5000)break;if(k==='__proto__'||k==='constructor'||k==='prototype'||!/^[\w\-:.]{1,40}$/.test(k))continue;const v=o[k];let x;if(typeof v==='number')x=isFinite(v)?v:undefined;else if(typeof v==='boolean')x=v;else if(typeof v==='string')x=/^[\w\-:. ]{0,64}$/.test(v)?v:undefined;else if(v&&typeof v==='object')x=clean(v,d+1);if(x!==undefined){if(A)r.push(x);else r[k]=x}}if(!d){r.fs=Math.min(46,Math.max(20,+r.fs||28));r.lh=Math.min(2.7,Math.max(1.8,+r.lh||2.15));if(!['auto','light','ivory','night'].includes(r.paper))delete r.paper;if(!['ar','en'].includes(r.dig))delete r.dig}return r}
 let S={done:{},days:[],last:0,khatmas:0,fs:28,pos:{},seen:{},badges:{},total:0,dawn:0,lh:2.15,paper:'auto',dig:'ar',target:1,log:{},onboarded:false,remind:{on:false,t:'20:30'}};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){S=Object.assign(S,o);if(!o.onboarded&&(o.total||Object.keys(o.done||{}).length))S.onboarded=true}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){S=Object.assign(S,clean(o)||{});if(!o.onboarded&&(o.total||Object.keys(o.done||{}).length))S.onboarded=true}}catch(e){}
 S.seen=S.seen||{};S.badges=S.badges||{};S.log=S.log||{};S.remind=S.remind||{on:false,t:'20:30'};
 if(!S.total)S.total=Object.values(S.done).filter(v=>v!=='prev').length+60*(S.khatmas||0);
 if(S.days&&S.days.length&&!Object.keys(S.log).length)for(const d of S.days)S.log[d]=Math.max(1,S.log[d]||0);
@@ -470,7 +472,7 @@ async function schedule(){try{const LN=NP('LocalNotifications');if(!LN)return;aw
 // backup
 $('expBtn').onclick=async()=>{const code='QND1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);toast('نُسخ الرمز — احفظه في مكان آمن')}catch(e){$('impTxt').value=code;$('impTxt').select();toast('حدّد الرمز وانسخه يدوياً')}};
 $('impBtn').onclick=()=>{const v=$('impTxt').value.trim();if(!v.startsWith('QND1:')){toast('الرمز غير صحيح');return}
- confirmBox('استعادة النسخة الاحتياطية','سيحلّ التقدّم المحفوظ في الرمز محلّ تقدّمك الحالي على هذا الجهاز.','استعادة',()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(5)))));S=Object.assign(S,o);S.onboarded=true;save();toast('تمت الاستعادة');go('today')}catch(e){toast('تعذّرت قراءة الرمز')}})};
+ confirmBox('استعادة النسخة الاحتياطية','سيحلّ التقدّم المحفوظ في الرمز محلّ تقدّمك الحالي على هذا الجهاز.','استعادة',()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(5)))));S=Object.assign(S,clean(o)||{});S.onboarded=true;save();toast('تمت الاستعادة');go('today')}catch(e){toast('تعذّرت قراءة الرمز')}})};
 $('moreBack').onclick=e=>{e.preventDefault();go(readHash||'today')};
 $('resetBtn').onclick=()=>confirmBox('بدء ختمة جديدة من الصفر','ستُطفأ القناديل وتبدأ من الحزب الأول. تبقى أوسمتك وفوائدك وعدد ختماتك.','ابدأ من جديد',()=>{S.done={};S.last=0;S.pos={};save();toast('بدأت ختمة جديدة');go('today')});
 function confirmBox(t,b,ok,fn){$('mc').innerHTML=`<h2>${t}</h2><p>${b}</p><div class="r2"><button class="go" id="cOk">${ok}</button><button class="ghost" id="cNo">إلغاء</button></div>`;$('modal').classList.add('on');$('cNo').onclick=closeModal;$('cOk').onclick=()=>{closeModal();fn()}}
