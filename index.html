@@ -26,6 +26,20 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .view{display:none}.view.on{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.qlv{display:grid;gap:10px}.qlv button{display:grid;gap:4px;text-align:start;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#f4ecd8;border-radius:10px}
+.qlv b{font-size:19px;color:var(--glow)}.qlv span{font-size:14px;color:var(--soft)}.qlv i{font-style:normal;font-size:13px;color:var(--gold)}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px;color:var(--soft);font-size:14px}.qtop .goal{margin:0}
+.qcard .qq0{font-size:18px;line-height:2;margin:0 0 12px;color:#fff3d6}.qcard .qq0 .qq{font-size:1.3em;color:var(--frame)}
+.qop{display:grid;gap:8px}.qop button{text-align:start;padding:12px 14px;line-height:1.9;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#f4ecd8;border-radius:10px;font-size:16px}
+.qop button .qq{font-size:1.25em;color:#ffe3a3}.qop button.ok{background:rgba(70,170,110,.25);border-color:#5fc28a}.qop button.no{background:rgba(200,80,70,.22);border-color:#d0675c}.qop button:disabled{opacity:1}
+.qfb{text-align:center;font-weight:600;margin:12px 0 0}.qfb.ok{color:#7fd8a3}.qfb.no{color:#f0a49b}
+.qres{text-align:center;position:relative;padding-top:10px}.qres h2{font-size:30px;color:var(--glow);margin:8px 0}
+.mia{text-align:center;position:relative;padding-top:24px}.mlamps{display:flex;justify-content:center;align-items:flex-end;gap:6px}.mlamps div{width:64px;height:94px}.mlamps div:nth-child(2){width:96px;height:140px}
+.mia h1{font-family:"Reem Kufi";font-size:42px;color:var(--glow);margin:10px 0 6px;letter-spacing:1px}.msub{color:#f0e6cc;line-height:1.9;font-size:17px}
+.dua{margin:20px 0;padding:20px 18px;border:1px solid rgba(216,162,74,.55);border-radius:12px;background:linear-gradient(180deg,rgba(216,162,74,.12),rgba(255,255,255,.03));font-family:"KFGQPC Hafs",serif;font-size:23px;line-height:2.25;color:#fff3d6;text-align:center}
+.dua p{margin:0 0 8px}.pn{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.75em;margin-inline-start:.1em}.a.btn,a.ghost.btn{display:inline-grid;place-items:center;text-decoration:none}
+a.bd{display:block;text-decoration:none}
 </style>
 </head>
 <body>
@@ -44,7 +58,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0}
 .sec h2{font-size:21px;color:#fff3d6;margin-bottom:4px;display:flex;align-items:center;gap:10px}.sec h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(216,162,74,.45))}
 .sec>p{margin:0 0 14px;color:var(--soft);font-size:15px}
 .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);border-radius:10px;padding:16px;box-shadow:inset 0 1px 0 rgba(243,200,115,.08)}
-.tabs{position:fixed;bottom:0;inset-inline:0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(8,28,21,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(216,162,74,.25);padding-bottom:var(--safeb)}
+.tabs{position:fixed;bottom:0;inset-inline:0;z-index:15;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:rgba(8,28,21,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(216,162,74,.25);padding-bottom:var(--safeb)}
 .tabs a{display:grid;place-items:center;gap:2px;min-height:62px;color:var(--soft2);text-decoration:none;font-size:13px;padding:6px 2px}
 .tabs svg{width:24px;height:24px}
 .tabs a{position:relative}.tabs a[aria-current=page]{color:var(--glow)}.tabs a[aria-current=page]::before{content:"";position:absolute;top:0;inset-inline:28%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
@@ -148,6 +162,8 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0}
 .empty{color:var(--soft);font-size:15px;line-height:1.8}
 .note{font-size:14px;color:var(--soft);border-inline-start:3px solid var(--gold);padding:8px 12px;margin-top:18px;background:rgba(255,255,255,.04);border-radius:8px;line-height:1.8}
 </style>
+<main id="quiz" class="view night" aria-label="الاختبارات"><div class="wrap"><div class="top"><span class="brand">اختبارات المصحف</span></div><div id="qzBody"></div></div></main>
+<main id="mia" class="view night" aria-label="مئة ختمة"><div class="wrap mia" id="miaBody"></div></main>
 <main id="fawaid" class="view night" aria-label="خزانة الفوائد">
  <div class="wrap"><div class="top"><span class="brand">خزانة الفوائد</span></div>
   <div class="sec"><h2 id="fwSum">فوائدك</h2><p>كل حزب تتمّه يفتح لك فائدة من تفسيره أو قصصه، وتتجدد الفوائد مع كل ختمة.</p>
@@ -357,6 +373,7 @@ textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid rgba(255
  <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v3M8 7h8l2 5v6l-2 3H8l-2-3v-6z"/><path d="M12 10c1.5 2 1.5 3.5 0 5-1.5-1.5-1.5-3 0-5z" fill="currentColor"/></svg>اليوم</a>
  <a href="#khatma" data-v="khatma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>الختمة</a>
  <a href="#awsima" data-v="awsima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>الأوسمة</a>
+ <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>اختبر</a>
  <a href="#fawaid" data-v="fawaid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>الفوائد</a>
  <a href="#more" data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>المزيد</a>
 </nav>
@@ -364,17 +381,17 @@ textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid rgba(255
 <script type="application/json" id="meta">{"surahs":[["الفاتحة",7],["البقرة",286],["آل عمران",200],["النساء",176],["المائدة",120],["الأنعام",165],["الأعراف",206],["الأنفال",75],["التوبة",129],["يونس",109],["هود",123],["يوسف",111],["الرعد",43],["إبراهيم",52],["الحجر",99],["النحل",128],["الإسراء",111],["الكهف",110],["مريم",98],["طه",135],["الأنبياء",112],["الحج",78],["المؤمنون",118],["النور",64],["الفرقان",77],["الشعراء",227],["النمل",93],["القصص",88],["العنكبوت",69],["الروم",60],["لقمان",34],["السجدة",30],["الأحزاب",73],["سبإ",54],["فاطر",45],["يس",83],["الصافات",182],["ص",88],["الزمر",75],["غافر",85],["فصلت",54],["الشوري",53],["الزخرف",89],["الدخان",59],["الجاثية",37],["الأحقاف",35],["محمد",38],["الفتح",29],["الحجرات",18],["ق",45],["الذاريات",60],["الطور",49],["النجم",62],["القمر",55],["الرحمن",78],["الواقعة",96],["الحديد",29],["المجادلة",22],["الحشر",24],["الممتحنة",13],["الصف",14],["الجمعة",11],["المنافقون",11],["التغابن",18],["الطلاق",12],["التحريم",12],["الملك",30],["القلم",52],["الحاقة",52],["المعارج",44],["نوح",28],["الجن",28],["المزمل",20],["المدثر",56],["القيامة",40],["الإنسان",31],["المرسلات",50],["النبإ",40],["النازعات",46],["عبس",42],["التكوير",29],["الانفطار",19],["المطففين",36],["الانشقاق",25],["البروج",22],["الطارق",17],["الأعلى",19],["الغاشية",26],["الفجر",30],["البلد",20],["الشمس",15],["الليل",21],["الضحى",11],["الشرح",8],["التين",8],["العلق",19],["القدر",5],["البينة",8],["الزلزلة",8],["العاديات",11],["القارعة",11],["التكاثر",8],["العصر",3],["الهمزة",9],["الفيل",5],["قريش",4],["الماعون",7],["الكوثر",3],["الكافرون",6],["النصر",3],["المسد",5],["الإخلاص",4],["الفلق",5],["الناس",6]],"quarters":[1,33,51,67,82,99,113,131,149,165,184,196,210,226,240,250,260,270,279,290,308,326,345,368,386,406,426,446,464,479,494,505,517,529,551,567,581,593,607,628,641,656,670,681,696,710,720,736,751,766,778,802,825,848,863,884,900,916,930,940,955,985,1001,1019,1042,1071,1096,1110,1125,1143,1161,1182,1201,1221,1236,1254,1269,1281,1295,1310,1328,1346,1357,1375,1390,1417,1435,1454,1479,1497,1514,1534,1557,1581,1603,1626,1649,1673,1697,1712,1726,1742,1760,1778,1803,1851,1902,1931,1952,1976,1991,2012,2030,2052,2079,2099,2128,2157,2172,2191,2215,2239,2272,2309,2349,2403,2431,2459,2484,2512,2534,2566,2596,2614,2633,2655,2674,2709,2748,2792,2812,2826,2844,2856,2876,2908,2933,2984,3043,3113,3160,3186,3215,3241,3264,3281,3303,3328,3341,3366,3386,3410,3440,3463,3491,3514,3534,3551,3564,3584,3593,3616,3630,3652,3675,3701,3733,3765,3810,3871,3933,3991,4022,4066,4090,4111,4134,4154,4174,4199,4227,4243,4265,4285,4299,4323,4349,4382,4431,4485,4511,4531,4555,4578,4601,4613,4626,4657,4706,4759,4810,4855,4902,4980,5054,5091,5105,5118,5137,5157,5178,5192,5218,5230,5242,5272,5324,5394,5448,5495,5552,5610,5673,5759,5830,5885,5949,6024,6091,6155],"pages":[1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,747,753,760,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,920,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4920,4943,4971,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5288,5314,5332,5359,5386,5416,5430,5448,5461,5476,5495,5514,5543,5571,5597,5617,5642,5673,5703,5729,5759,5799,5830,5853,5882,5909,5932,5959,5990,6016,6042,6068,6093,6119,6136,6152,6177,6194,6208,6222],"sajda":[1160,1722,1951,2138,2308,2613,2672,2915,3185,3518,3994,4256,4846,5905,6125],"src":"KFGQPC Hafs v18"}</script>
 <script>
 {
-const APP={version:'1.2.0',dev:'باسل جمعة',email:'dr.basel.juma@gmail.com'};
+const APP={version:'1.3.0',dev:'باسل جمعة',email:'dr.basel.juma@gmail.com'};
 const META=JSON.parse(document.getElementById('meta').textContent);
 const SUR=META.surahs,QT=META.quarters,PG=META.pages,SJ=new Set(META.sajda);
 const HZ=n=>QT[4*(n-1)],HZEND=n=>n<60?HZ(n+1)-1:6236;
 const $=id=>document.getElementById(id);
 let AY=null,FW={};
 const KEY='qanadeel-v1';
-function clean(o,d){d=d||0;if(d>4||o===null||typeof o!=='object')return undefined;const A=Array.isArray(o),r=A?[]:{};let n=0;for(const k of Object.keys(o)){if(++n>5000)break;if(k==='__proto__'||k==='constructor'||k==='prototype'||!/^[\w\-:.]{1,40}$/.test(k))continue;const v=o[k];let x;if(typeof v==='number')x=isFinite(v)?v:undefined;else if(typeof v==='boolean')x=v;else if(typeof v==='string')x=/^[\w\-:. ]{0,64}$/.test(v)?v:undefined;else if(v&&typeof v==='object')x=clean(v,d+1);if(x!==undefined){if(A)r.push(x);else r[k]=x}}if(!d){r.fs=Math.min(46,Math.max(20,+r.fs||28));r.lh=Math.min(2.7,Math.max(1.8,+r.lh||2.15));if(!['auto','light','ivory','night'].includes(r.paper))delete r.paper;if(!['ar','en'].includes(r.dig))delete r.dig;if(!['hz','pg'].includes(r.unit))delete r.unit}return r}
-let S={done:{},days:[],last:0,khatmas:0,fs:28,pos:{},seen:{},badges:{},total:0,dawn:0,lh:2.15,paper:'auto',dig:'ar',target:1,unit:'hz',pgLog:{},pgDay:{d:'',p:[]},pgTot:0,log:{},onboarded:false,remind:{on:false,t:'20:30'}};
+function clean(o,d){d=d||0;if(d>4||o===null||typeof o!=='object')return undefined;const A=Array.isArray(o),r=A?[]:{};let n=0;for(const k of Object.keys(o)){if(++n>5000)break;if(k==='__proto__'||k==='constructor'||k==='prototype'||!/^[\w\-:.]{1,40}$/.test(k))continue;const v=o[k];let x;if(typeof v==='number')x=isFinite(v)?v:undefined;else if(typeof v==='boolean')x=v;else if(typeof v==='string')x=/^[\w\-:. ]{0,64}$/.test(v)?v:undefined;else if(v&&typeof v==='object')x=clean(v,d+1);if(x!==undefined){if(A)r.push(x);else r[k]=x}}if(!d){r.fs=Math.min(46,Math.max(20,+r.fs||28));r.lh=Math.min(2.7,Math.max(1.8,+r.lh||2.15));if(!['auto','light','ivory','night'].includes(r.paper))delete r.paper;if(!['ar','en'].includes(r.dig))delete r.dig;if(!['hz','pg'].includes(r.unit))delete r.unit;if(r.pgNext!==undefined)r.pgNext=Math.min(604,Math.max(1,Math.round(+r.pgNext)||1))}return r}
+let S={done:{},days:[],last:0,khatmas:0,fs:28,pos:{},seen:{},badges:{},total:0,dawn:0,lh:2.15,paper:'auto',dig:'ar',target:1,unit:'hz',pgLog:{},pgDay:{d:'',p:[]},pgTot:0,log:{},onboarded:false,remind:{on:false,t:'20:30'},qz:{n:0,p:0,h:{e:[],m:[],h:[]},b:{}}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){S=Object.assign(S,clean(o)||{});if(!o.onboarded&&(o.total||Object.keys(o.done||{}).length))S.onboarded=true}}catch(e){}
-S.seen=S.seen||{};S.pgLog=S.pgLog||{};if(!S.pgDay||!Array.isArray(S.pgDay.p))S.pgDay={d:'',p:[]};S.unit=S.unit==='pg'?'pg':'hz';S.badges=S.badges||{};S.log=S.log||{};S.remind=S.remind||{on:false,t:'20:30'};
+S.seen=S.seen||{};S.pgLog=S.pgLog||{};if(!S.pgDay||!Array.isArray(S.pgDay.p))S.pgDay={d:'',p:[]};S.unit=S.unit==='pg'?'pg':'hz';S.badges=S.badges||{};S.log=S.log||{};S.remind=S.remind||{on:false,t:'20:30'};S.qz=S.qz||{};S.qz.n=S.qz.n||0;S.qz.p=S.qz.p||0;S.qz.h=S.qz.h||{};for(const k of ['e','m','h'])if(!Array.isArray(S.qz.h[k]))S.qz.h[k]=[];S.qz.b=S.qz.b||{};
 if(!S.total)S.total=Object.values(S.done).filter(v=>v!=='prev').length+60*(S.khatmas||0);
 if(S.days&&S.days.length&&!Object.keys(S.log).length)for(const d of S.days)S.log[d]=Math.max(1,S.log[d]||0);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -432,20 +449,17 @@ function markPin(){document.querySelectorAll('#mushaf .ay.pinned').forEach(e=>{e
 function goPin(){if(!S.pin)return;pendingPin=S.pin.i;const h='hizb-'+S.pin.h;if(location.hash==='#'+h)route();else location.hash=h}
 // badges
 const juzDone=()=>{for(let j=1;j<=30;j++){const a=S.done[2*j-1],b=S.done[2*j];if(a&&b&&a!=='prev'&&b!=='prev')return true}return false};
-const BADGES=[['first','أول قنديل','أتممت أول حزب',()=>S.total>=1],['s3','ثلاثة أيام','ثلاثة أيام متتالية',()=>streak()>=3],['juz','جزء كامل','أتممت نصفي جزء واحد',()=>juzDone()||S.khatmas>0],['s7','أسبوع من النور','سبعة أيام متتالية',()=>streak()>=7],['dawn','قارئ السَّحَر','أتممت وردك بين الثالثة والسابعة صباحاً',()=>S.dawn>0],['f10','جامع الفوائد','فتحت عشر فوائد',()=>Object.keys(S.seen).length>=10],['q15','ربع الختمة','١٥ قنديلاً',()=>S.total>=15],['s30','شهر من الثبات','ثلاثون يوماً متتالية',()=>streak()>=30],['q30','نصف الختمة','٣٠ قنديلاً',()=>S.total>=30],['k1','الختمة الأولى','ختمت القرآن كاملاً',()=>S.khatmas>=1],['s60','ستون يوماً','ستون يوماً متتالية',()=>streak()>=60],['k3','ثلاث ختمات','ثلاث ختمات كاملة',()=>S.khatmas>=3],['p100','مئة صفحة','قرأت مئة صفحة من المصحف',()=>S.pgTot>=100],['p604','المصحف صفحةً صفحة','قرأت ٦٠٤ صفحات',()=>S.pgTot>=604]];
+const BADGES=[['first','أول قنديل','أتممت أول حزب',()=>S.total>=1],['s3','ثلاثة أيام','ثلاثة أيام متتالية',()=>streak()>=3],['juz','جزء كامل','أتممت نصفي جزء واحد',()=>juzDone()||S.khatmas>0],['s7','أسبوع من النور','سبعة أيام متتالية',()=>streak()>=7],['dawn','قارئ السَّحَر','أتممت وردك بين الثالثة والسابعة صباحاً',()=>S.dawn>0],['f10','جامع الفوائد','فتحت عشر فوائد',()=>Object.keys(S.seen).length>=10],['q15','ربع الختمة','١٥ قنديلاً',()=>S.total>=15],['s30','شهر من الثبات','ثلاثون يوماً متتالية',()=>streak()>=30],['q30','نصف الختمة','٣٠ قنديلاً',()=>S.total>=30],['k1','الختمة الأولى','ختمت القرآن كاملاً',()=>S.khatmas>=1],['s60','ستون يوماً','ستون يوماً متتالية',()=>streak()>=60],['k3','ثلاث ختمات','ثلاث ختمات كاملة',()=>S.khatmas>=3],['k10','عشر ختمات','عشر ختمات كاملة',()=>S.khatmas>=10],['k30','ثلاثون ختمة','ثلاثون ختمة كاملة',()=>S.khatmas>=30],['k50','خمسون ختمة','خمسون ختمة كاملة',()=>S.khatmas>=50],['k100','مئة ختمة','مئة ختمة كاملة — المس الوسام',()=>S.khatmas>=100],['p100','مئة صفحة','قرأت مئة صفحة من المصحف',()=>S.pgTot>=100],['p604','المصحف صفحةً صفحة','قرأت ٦٠٤ صفحات',()=>S.pgTot>=604],['z1','أول اختبار','أتممت أول اختبار',()=>S.qz.n>=1],['z10','طالب العلم','١٠ اختبارات بعلامة ٤ من ٥ فأكثر',()=>S.qz.p>=10],['z30','المتدبّر','٣٠ اختباراً بعلامة ٤ من ٥ فأكثر',()=>S.qz.p>=30],['z50','حافظ المعاني','٥٠ اختباراً بعلامة ٤ من ٥ فأكثر',()=>S.qz.p>=50],['z100','صاحب القرآن','١٠٠ اختبار بعلامة ٤ من ٥ فأكثر',()=>S.qz.p>=100]];
 const star=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z" fill="currentColor"/></svg>`;
 function checkBadges(){const nw=[];for(const [id,nm,,f] of BADGES){if(!S.badges[id]&&f()){S.badges[id]=dayKey();nw.push(nm)}}return nw}
 
 // pages read (scroll-tracked, deduped per day)
 let pgCelebrated='';
-function creditPages(list){const dk=dayKey();if(S.pgDay.d!==dk)S.pgDay={d:dk,p:[]};let add=0;
+function creditPages(list,quiet){const dk=dayKey();if(S.pgDay.d!==dk)S.pgDay={d:dk,p:[]};let add=0;
  for(const p of list){if(p>=1&&p<=604&&!S.pgDay.p.includes(p)){S.pgDay.p.push(p);add++}}
  if(!add)return;S.pgLog[dk]=(S.pgLog[dk]||0)+add;S.pgTot=(S.pgTot||0)+add;
  const lk=Object.keys(S.pgLog).sort();if(lk.length>800)for(const k of lk.slice(0,lk.length-800))delete S.pgLog[k];
- if(isPg()&&S.pgLog[dk]>=PPD&&pgCelebrated!==dk&&!(S.log[dk]>0)){pgCelebrated=dk;const h=new Date().getHours();if(h>=3&&h<7)S.dawn=(S.dawn||0)+1;
-  const nb=checkBadges();save();pgGoalModal(nb);return}
- if(isPg()&&S.pgLog[dk]>=PPD)pgCelebrated=dk;
- const nb=checkBadges();save();if(nb.length)toast('وسام جديد: '+nb.join('، '))}
+ if(quiet)return;const nb=checkBadges();save();if(nb.length)toast('وسام جديد: '+nb.join('، '))}
 function sparks(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return'';let h='<div class="sparks" aria-hidden="true">';for(let i=0;i<18;i++)h+=`<i style="left:${(i*53)%100}%;animation-delay:${(i%6)*.25}s"></i>`;return h+'</div>'}
 function pgGoalModal(nb){const st=streak();
  $('mc').innerHTML=`${sparks()}<div class="m">${lampSVG(1,'pgw')}</div><h2>أتممت ورد اليوم</h2><p>قرأت صفحتين من كتاب الله — تقبّل الله منك.</p>
@@ -454,7 +468,7 @@ function pgGoalModal(nb){const st=streak();
  $('modal').classList.add('on');$('pgMore').onclick=closeModal;$('pgHome').onclick=()=>{closeModal();go('today')}}
 // khatma estimate
 function etaText(){const n=nextHizb();let days;
- if(isPg()){const i=S.pos[n]&&S.pos[n].i||HZ(n);let rem=0;for(let k=1;k<=60;k++)if(!S.done[k])rem+=pageOf(HZEND(k))-pageOf(HZ(k))+1;rem=Math.max(1,rem-(pageOf(i)-pageOf(HZ(n))));days=Math.ceil(rem/PPD)}
+ if(isPg())days=Math.ceil(Math.max(1,604-(S.pgNext||1)+1)/PPD);
  else days=Math.ceil(Math.max(1,60-countDone())/(S.target||1));
  const d=new Date();d.setDate(d.getDate()+days-1);
  const ds=d.toLocaleDateString(S.dig==='ar'?'ar-EG':'ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
@@ -498,26 +512,26 @@ function todayCommon(n,fresh){
  $('statsSec').innerHTML=`<div class="stats">${(isPg()?[[si.n,'يوماً متتالياً'],[S.pgTot,'صفحة قرأتها'],[c,'قنديلاً من ٦٠'],[fs,'فائدة في خزانتك']]:[[si.n,'يوماً متتالياً'],[c,'قنديلاً من ٦٠'],[S.khatmas,'ختمة مكتملة'],[fs,'فائدة في خزانتك']]).map(([v,l])=>`<div class="stat"><b>${v?NUM(v):'—'}</b><span>${l}</span></div>`).join('')}</div>
   <p class="grace">${si.graceUsedThisWeek?'استُخدم يوم السماح هذا الأسبوع؛ لا تفوّت يوماً آخر.':'لك يوم سماح واحد كل أسبوع: إن فاتك يوم واحد لا تنقطع سلسلتك.'}</p>`;
 }
-function renderTodayPg(){
- const n=nextHizb(),dt=pgToday(),met=metDay(dayKey()),fresh=S.total===0&&!(S.pgTot>0)&&!Object.values(S.done).includes('prev');
- const i0=S.pos[n]&&S.pos[n].i||HZ(n),p0=pageOf(i0),f=fw(n),si=streakInfo();
+function renderTodayPg(){if(!S.pgNext)S.pgNext=pageOf(HZ(nextHizb()));
+ const p0=S.pgNext,i0=PG[p0-1],n=hizbOf(i0),dt=pgToday(),met=metDay(dayKey()),fresh=!(S.pgTot>0)&&S.total===0&&!Object.values(S.done).includes('prev');
+ const f=fw(n),si=streakInfo();
  $('bigLamp').innerHTML=lampSVG(met?1:Math.min(1,dt/PPD),'big');
  $('todayCard').innerHTML=`<small>${met?'أتممت صفحتَي اليوم — بارك الله فيك':fresh?'أهلاً بك — صفحتان تفتحان يومك':'ورد اليوم: صفحتان'}</small>
-  <h1>${met?'زِد إن شئت':'الصفحتان '+NUM(p0)+'–'+NUM(Math.min(604,p0+1))}</h1>
+  <h1>${met?'زِد إن شئت: ':''}${p0<604?'الصفحتان '+NUM(p0)+'–'+NUM(p0+1):'الصفحة '+NUM(604)}</h1>
   <p class="range">تبدأ من <b>${ayRef(i0)}</b> · ${hizbName(n)}</p>
   <p class="meta">${juzLabel(n)} · نحو ${NUM(5)} دقائق · ختمة كل ${NUM(302)} يوماً تقريباً</p>
   <div class="goal" aria-label="صفحات اليوم">${Array.from({length:PPD},(_,i)=>`<i class="${i<dt||met?'f':''}"></i>`).join('')}<span>${NUM(Math.min(dt,PPD))} من ${NUM(PPD)} صفحة${dt>PPD?` (+${NUM(dt-PPD)})`:''}</span></div>
   ${!met&&si.n>0?`<p class="nudge">سلسلتك ${NUM(si.n)} ${si.n>10?'يوماً':'أيام'} متتالية — صفحتان تكفيان لتبقى متّصلة.</p>`:''}
-  ${f?`<div class="hook"><span>سؤال حزبك الحالي — والجواب في فائدة آخره</span>${RQ(f[0])}</div>`:''}
+  ${f?`<div class="hook"><span>سؤال حزبك الحالي — والجواب في فائدة آخره، تُفتح حين تبلغ نهايته</span>${RQ(f[0])}</div>`:''}
   ${S.pin?`<div class="pincard">${PINSVG.replace('class="pinm"','')}<p>دبوسك عند ${ayRef(S.pin.i)} · ${hizbName(S.pin.h)}</p><button class="go" id="pinGo">اذهب إلى الدبوس</button><button class="ghost" id="pinDel">إزالة</button></div>`:''}
-  <div class="cta"><button class="go" id="goBtn">${met?'اقرأ صفحات أخرى':dt>0?'تابع صفحتَي اليوم':'ابدأ صفحتَي اليوم'}</button></div>${fresh?'':`<p class="eta">${etaText()}</p>`}`;
- $('goBtn').onclick=()=>openHizb(n);todayCommon(n,fresh)}
+  <div class="cta"><button class="go" id="goBtn">${met?'اقرأ صفحتين إضافيتين':dt>0?'تابع صفحتَي اليوم':'افتح صفحتَي اليوم'}</button></div>${fresh?'':`<p class="eta">${etaText()}</p>`}`;
+ $('goBtn').onclick=()=>openPages(S.pgNext);todayCommon(n,fresh)}
 function renderKhatma(){const n=nextHizb();
  $('kTitle').textContent=`${NUM(countDone())} من ${NUM(60)} قنديلاً${S.khatmas?` · الختمة ${NUM(S.khatmas+1)}`:''}`;
  $('lanterns').innerHTML=Array.from({length:60},(_,i)=>{const k=i+1,v=S.done[k],d=!!v,pv=v==='prev';return `<button class="ln${d?(pv?' prev':' done'):''}${k===n?' cur':''}" data-h="${k}" aria-label="${hizbName(k)}${d?(pv?' (قُرئ قبل التطبيق)':' (مقروء)'):''}">${lampSVG(d?(pv?.55:1):0,'s'+k,pv)}${S.pin&&S.pin.h===k?'<span class="pdot" title="الدبوس"></span>':''}<i>${NUM(k)}</i></button>`}).join('')}
 function renderBadges(){const nb=Object.keys(S.badges).length;
  $('bdSum').textContent=`كسبت ${NUM(nb)} من ${NUM(BADGES.length)} أوسمة`;
- $('badges').innerHTML=BADGES.map(([id,nm,ds])=>`<div class="bd${S.badges[id]?' on':''}">${star}<b>${nm}</b>${ds}</div>`).join('')}
+ $('badges').innerHTML=BADGES.map(([id,nm,ds])=>id==='k100'&&S.badges[id]?`<a class="bd on" href="#mia">${star}<b>${nm}</b>${ds}</a>`:`<div class="bd${S.badges[id]?' on':''}">${star}<b>${nm}</b>${ds}</div>`).join('')}
 function renderFawaid(){const seen=Object.entries(S.seen).sort((a,b)=>b[1]<a[1]?-1:1);
  $('fwSum').textContent=seen.length?`${NUM(seen.length)} فائدة في خزانتك`:'خزانتك تنتظر أول فائدة';
  $('tre').innerHTML=seen.length?seen.map(([key])=>{const [h,k]=key.split('-').map(Number);const f=fw(h,k);return f?`<button data-f="${key}">تفسير ${esc(f[1][0][4]||'')} · سورة ${esc(SUR[f[1][0][2]-1][0])} ${NUM(f[1][0][3])}${f[1].length>1?' وغيرها':''}<small>${hizbName(h)} · فوائد الختمة ${KN[k]}</small></button>`:''}).join(''):'<p class="empty">أتمّ ورد اليوم وافتح الفائدة في آخره، فتُحفظ هنا لترجع إليها متى شئت.</p>';
@@ -529,7 +543,7 @@ function renderMore(){
  $('fsR').value=S.fs;$('lhR').value=S.lh;
  seg('paperSeg',[['auto','تلقائي'],['light','فاتح'],['ivory','عاجي'],['night','ليلي']],S.paper,v=>{S.paper=v;save();applyPaper()});
  seg('digSeg',[['ar','٠١٢٣'],['en','0123']],S.dig,v=>{S.dig=v;save()});
- seg('tgtSeg',[[1,'حزب (٦٠ يوماً)'],[2,'جزء (٣٠ يوماً)'],['pg','صفحتان (~١٠ أشهر)']],isPg()?'pg':S.target,v=>{if(v==='pg')S.unit='pg';else{S.unit='hz';S.target=+v}save();if(S.remind.on)schedule()});
+ seg('tgtSeg',[[1,'حزب (٦٠ يوماً)'],[2,'جزء (٣٠ يوماً)'],['pg','صفحتان (~١٠ أشهر)']],isPg()?'pg':S.target,v=>{if(v==='pg'){if(!isPg()){const n=nextHizb();S.pgNext=pageOf(S.pos[n]&&S.pos[n].i||HZ(n))}S.unit='pg'}else{if(isPg()&&S.pgNext){const hz=hizbOf(PG[S.pgNext-1]);S.last=hz-1;if(S.done[hz]&&S.done[hz]!=='prev')S.last=hz}S.unit='hz';S.target=+v}save();if(S.remind.on)schedule()});
  $('remindBox').innerHTML=isNative()?`<div class="row"><label>تذكير يومي بالورد</label><div class="seg" id="remSeg"></div></div><div class="row"><label for="remT">الوقت</label><input type="time" id="remT" value="${esc(S.remind.t)}"></div>`:`<p class="small" style="margin:0">التذكير اليومي متاح في تطبيق أندرويد. في المتصفح يمكنك إضافة موعد يومي في تقويم هاتفك.</p>`;
  if(isNative()){seg('remSeg',[['1','مفعّل'],['0','متوقف']],S.remind.on?'1':'0',v=>{S.remind.on=v==='1';save();schedule()});$('remT').onchange=e=>{S.remind.t=e.target.value;save();schedule()}}
 }
@@ -571,7 +585,7 @@ function renderWelcome(){const st=W.step,dots=`<div class="steps">${[0,1,2].map(
  $('wz').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{W.target=b.dataset.t==='pg'?'pg':+b.dataset.t;renderWelcome()});
  const pk=$('pick');if(pk)pk.onclick=e=>{const b=e.target.closest('[data-h]');if(b){W.start=+b.dataset.h;renderWelcome()}};
  const dn=$('wDone');if(dn)dn.onclick=()=>{if(W.target==='pg')S.unit='pg';else{S.unit='hz';S.target=W.target}
-  const fin=()=>{S.onboarded=true;save();go('today')};
+  const fin=()=>{if(W.target==='pg')S.pgNext=W.mode==='mid'?pageOf(HZ(W.start)):1;S.onboarded=true;save();go('today')};
   if(W.mode==='mid'){for(let k=1;k<=60;k++){if(k<W.start){if(!S.done[k])S.done[k]='prev'}else if(S.done[k]==='prev')delete S.done[k]}S.last=W.start-1;fin()}
   else if(countDone()>0)confirmBox('ختمة جديدة من الفاتحة','ستُطفأ قناديل الختمة الحالية وتبدأ من الحزب الأول. تبقى أوسمتك وفوائدك.','ابدأ من الفاتحة',()=>{S.done={};S.last=0;S.pos={};fin()});
   else{S.last=0;fin()}};
@@ -580,7 +594,8 @@ function renderWelcome(){const st=W.step,dots=`<div class="steps">${[0,1,2].map(
 // ---------- reader
 let cur=0,curK=0,PL=[],PT=1,fired=new Set(),qLit=0,lastPgSeen=null;
 const LET=/[ء-غف-يٱ]/g;
-function buildPL(n){PL=[0];for(let i=HZ(n);i<=HZEND(n);i++)PL.push(PL[PL.length-1]+(AY[i-1][2].match(LET)||[]).length);PT=PL[PL.length-1]||1}
+let PGM=0,RA=1,RB=1;
+function buildPL(a,b){PL=[0];for(let i=a;i<=b;i++)PL.push(PL[PL.length-1]+(AY[i-1][2].match(LET)||[]).length);PT=PL[PL.length-1]||1}
 const MS=[[10,'بداية مباركة… عُشر الحزب خلفك'],[25,'ربع الحزب! قنديلك بدأ يضيء'],[40,'تقدّم جميل، استمر بهذا الإيقاع'],[50,'نصف الطريق! الجواب ينتظرك في آخره'],[65,'أكثر من الثلثين… لا تتوقف الآن'],[75,'ثلاثة أرباع! بقي القليل'],[90,'آيات قليلة وتوقد قنديلك'],[100,'أتممت القراءة — أوقِد القنديل وافتح الفائدة']];
 let hgP=0;
 function setHG(p,talk){p=Math.max(0,Math.min(1,p));hgP=p;const pc=Math.round(p*100);
@@ -589,8 +604,8 @@ function setHG(p,talk){p=Math.max(0,Math.min(1,p));hgP=p;const pc=Math.round(p*1
  qLit=Math.max(qLit,Math.floor(p*4+1e-9));
  if($('pop').classList.contains('on'))renderPop();
  if(talk)for(const [m,msg] of MS){if(pc>=m&&!fired.has(m)){fired.add(m);if(pc<m+12||m===100)toast(msg)}}}
-function renderPop(){const p=hgP,left=Math.max(0,Math.round((1-p)*20)),ayL=Math.max(0,Math.round((HZEND(cur)-HZ(cur)+1)*(1-p)));
- $('pop').innerHTML=`<div class="big">${NUM(Math.round(p*100))}٪</div><p>${p>=1?'وصلت إلى آخر الحزب، أوقِد قنديلك.':`بقي نحو ${NUM(Math.max(1,left))} دقيقة، وقرابة ${NUM(Math.max(1,ayL))} آية.`}</p><p>أرباع الحزب:</p><div class="qd">${[0,1,2,3].map(j=>`<span class="${j<qLit?'lit':''}"></span>`).join('')}</div>`}
+function renderPop(){const p=hgP,left=Math.max(0,Math.round((1-p)*20)),ayL=Math.max(0,Math.round((RB-RA+1)*(1-p)));
+ $('pop').innerHTML=`<div class="big">${NUM(Math.round(p*100))}٪</div><p>${p>=1?(PGM?'وصلت إلى آخر الصفحتين.':'وصلت إلى آخر الحزب، أوقِد قنديلك.'):PGM?`بقيت قرابة ${NUM(Math.max(1,ayL))} آية.`:`بقي نحو ${NUM(Math.max(1,left))} دقيقة، وقرابة ${NUM(Math.max(1,ayL))} آية.`}</p>${PGM?'':`<p>أرباع الحزب:</p><div class="qd">${[0,1,2,3].map(j=>`<span class="${j<qLit?'lit':''}"></span>`).join('')}</div>`}`}
 $('chip').onclick=()=>{const o=$('pop').classList.toggle('on');$('chip').setAttribute('aria-expanded',o);if(o)renderPop()};
 function openSheet(){$('fsS').value=S.fs;$('lhS').value=S.lh;$('sample').innerHTML=AY?esc(AY[cur?HZ(cur)-1:0][2]):'';
  const ps=()=>seg('paperS',[['auto','تلقائي'],['light','فاتح'],['ivory','عاجي'],['night','ليلي']],S.paper,v=>{S.paper=v;save();applyPaper();ps()});ps();
@@ -605,10 +620,10 @@ function openHizb(n){location.hash='hizb-'+n}
 function renderRead(n){cur=n;const a=HZ(n),b=HZEND(n),bas=AY[0][2].replace(/[\s ]*[٠-٩ﰀ-﷿-]+$/,'');
  curK=setK();const f=fw(n,curK);
  $('rTitle').innerHTML=`${hizbName(n)} · ${juzLabel(n)}<small>الصفحات ${NUM(pageOf(a))}–${NUM(pageOf(b))}</small>`;
- $('rhook').innerHTML=(f?`<b>سؤال هذا الحزب</b>${RQ(f[0])}<br><small style="color:var(--mute)">الجواب ينتظرك في «فائدة» بعد آخر آية. ولتثبيت دبوس عند موضعك، المس أي آية.</small>`:'')+(isPg()?`<br><small style="color:var(--frame);font-weight:600">${metDay(dayKey())?'أتممت صفحتَي اليوم؛ كل صفحة إضافية خير.':`وردك اليوم صفحتان — بقي ${NUM(PPD-Math.min(PPD,pgToday()))}. ستجد علامة حيث يتمّ الورد.`}</small>`:'');$('rhook').style.display=f||isPg()?'':'none';
+ $('rhook').innerHTML=(f?`<b>سؤال هذا الحزب</b>${RQ(f[0])}<br><small style="color:var(--mute)">الجواب ينتظرك في «فائدة» بعد آخر آية. ولتثبيت دبوس عند موضعك، المس أي آية.</small>`:'');$('rhook').style.display=f?'':'none';
  const qs=[QT[4*(n-1)+1],QT[4*(n-1)+2],QT[4*(n-1)+3]],QN=['الربع الثاني','الربع الثالث','الربع الرابع'];
  let h='',lastPg=pageOf(a);h+=`<div class="mk">صفحة ${NUM(lastPg)}</div>`;
- let gEnd=0;if(isPg()&&!metDay(dayKey())){const st=pageOf(S.pos[n]&&S.pos[n].i||a);gEnd=st+(PPD-Math.min(PPD,pgToday()))}
+ const gEnd=0;
  for(let i=a;i<=b;i++){const [s,v,t]=AY[i-1];const pg=pageOf(i);
   if(pg!==lastPg){h+=pg===gEnd?`<div class="mk gl">هنا يتمّ ورد اليوم — صفحة ${NUM(pg)}</div>`:`<div class="mk">صفحة ${NUM(pg)}</div>`;lastPg=pg}
   const qi=qs.indexOf(i);if(qi>=0)h+=`<div class="mk q">${QN[qi]}</div>`;
@@ -619,7 +634,7 @@ function renderRead(n){cur=n;const a=HZ(n),b=HZEND(n),bas=AY[0][2].replace(/[\s�
  $('finish').innerHTML=`<button class="go" id="doneBtn">أتممتُ ${hizbName(n)} — أوقِد القنديل</button><p>${S.done[n]&&S.done[n]!=='prev'?'سبق أن أتممت هذا الحزب في '+esc(S.done[n]):'اضغط بعد إتمام القراءة'}</p>`;
  $('doneBtn').onclick=()=>complete(n);
  renderFx(n,curK,!!S.seen[n+'-'+curK]);
- buildPL(n);fired=new Set();qLit=0;lastPgSeen=null;const sp=S.pos[n]&&S.pos[n].i?(PL[S.pos[n].i-a]||0)/PT:0;MS.forEach(([m])=>{if(sp*100>=m)fired.add(m)});setHG(sp,false);
+ PGM=0;RA=a;RB=b;buildPL(a,b);fired=new Set();qLit=0;lastPgSeen=null;const sp=S.pos[n]&&S.pos[n].i?(PL[S.pos[n].i-a]||0)/PT:0;MS.forEach(([m])=>{if(sp*100>=m)fired.add(m)});setHG(sp,false);
  markPin();
  requestAnimationFrame(()=>{if(pendingPin&&pendingPin>=a&&pendingPin<=b){const el=document.querySelector(`.ay[data-i="${pendingPin}"]`);pendingPin=0;if(el){el.scrollIntoView({block:'center'});if(pendingHL){el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),3500)}pendingHL=0;return}}pendingPin=0;pendingHL=0;const p=S.pos[n];const el=p&&p.i&&document.querySelector(`.ay[data-i="${p.i}"]`);if(el&&p.i>a)el.scrollIntoView({block:'start'});else scrollTo(0,0)})}
 function renderFx(n,k,open){const f=fw(n,k);if(!f){$('fx').style.display='none';return}$('fx').style.display='';const nh=n<60?fw(n+1,k):null;
@@ -636,9 +651,9 @@ let tick=0;
 addEventListener('scroll',()=>{if(!$('read').classList.contains('on')||!AY)return;if(tick)return;tick=setTimeout(()=>{tick=0;
  let top=null;for(const e of document.querySelectorAll('#mushaf .ay')){if(e.getBoundingClientRect().bottom>80){top=+e.dataset.i;break}}
  const H=document.documentElement,atEnd=H.scrollTop+H.clientHeight>=$('finish').offsetTop+40;
- let p=top?PL[top-HZ(cur)]/PT:0;if(atEnd)p=1;setHG(p,true);
- if(top){let cp=pageOf(top);const endP=pageOf(HZEND(cur));if(atEnd)cp=endP+1;
-  if(lastPgSeen!==null&&cp>lastPgSeen&&cp-lastPgSeen<=3){const l=[];for(let q=lastPgSeen;q<cp;q++)l.push(q);creditPages(l)}
+ let p=top?PL[top-RA]/PT:0;if(atEnd)p=1;setHG(p,!PGM);if(PGM)return;
+ if(top){let cp=pageOf(top);const endP=pageOf(RB);if(atEnd)cp=endP+1;
+  if(lastPgSeen!==null&&cp>lastPgSeen&&cp-lastPgSeen<=3){const l=[];for(let q=lastPgSeen;q<cp;q++)l.push(q);creditPages(l,0)}
   lastPgSeen=atEnd?endP+1:cp}
  S.pos[cur]={i:top,p:Math.max(p,S.pos[cur]?.p||0)};save()},200)},{passive:true});
 
@@ -647,7 +662,7 @@ function complete(n){if(lastPgSeen!==null){const e=pageOf(HZEND(n)),l=[];for(let
  const lk=Object.keys(S.log).sort();if(lk.length>800)for(const k of lk.slice(0,lk.length-800))delete S.log[k];
  S.last=n;delete S.pos[n];S.total=(S.total||0)+1;{const h=new Date().getHours();if(h>=3&&h<7)S.dawn=(S.dawn||0)+1}
  const newB=checkBadges();let full=false;if(countDone()>=60){S.khatmas++;S.done={};full=true}for(const nm of checkBadges())newB.push(nm);
- save();setHG(1,false);if(S.remind.on)schedule();
+ save();setHG(1,false);if(S.remind.on)schedule();if(full&&S.khatmas===100){go('mia');return}
  const st=streak(),dt=S.log[dk],tgt=isPg()?1:(S.target||1),lt=PT;
  $('mc').innerHTML=`${sparks()}<div class="m">${lampSVG(1,'win')}</div><h2>${full?'ختمتَ القرآن الكريم!':'أُوقِد قنديل '+hizbName(n)}</h2>
   <p>${full?'اكتملت القناديل الستون. تقبّل الله منك، وابدأ ختمة جديدة بفوائد جديدة.':`قرأتَ نحو ${NUM(lt.toLocaleString('en'))} حرفاً من كتاب الله.`}</p>
@@ -684,22 +699,90 @@ privacy:`<h1>سياسة الخصوصية</h1><p>آخر تحديث: ١١ ديسم
 terms:`<h1>شروط الاستخدام</h1><p>آخر تحديث: ١١ ديسمبر ٢٠٢٦</p><p>باستخدامك «قناديل الختمة» فإنك توافق على ما يلي:</p><ol><li>التطبيق مجاني، ويُقدَّم «كما هو» دون أي ضمان.</li><li>نص القرآن الكريم منقول من مجمع الملك فهد دون تعديل. أما الفوائد فخلاصات مختصرة: ${DISC}</li><li>يُحفظ تقدّمك على جهازك فقط، وقد يضيع إذا حُذف التطبيق أو مُسحت بياناته. استخدم «النسخة الاحتياطية» لحمايته.</li><li>لا يتحمّل المطوّر مسؤولية أي ضرر ينشأ عن استخدام التطبيق أو تعذّر استخدامه، في حدود ما يسمح به القانون.</li><li>حقوق خط المصحف ونصه محفوظة لمجمع الملك فهد، وحقوق خطوط الواجهة لأصحابها بتراخيصها المذكورة في «المصادر والتراخيص». تصميم التطبيق وفوائده من عمل المطوّر.</li><li>قد تُحدَّث هذه الشروط، ويُذكر تاريخ آخر تحديث أعلاه.</li></ol>`};
 function renderDoc(k){$('docBody').innerHTML=`<a class="back" href="#more">‹ رجوع</a>`+DOCS[k];scrollTo(0,0)}
 
+// ---------- standalone two-page reader
+function openPages(p){location.hash='pages-'+p}
+function renderPages(p){p=Math.min(604,Math.max(1,p));const p2=Math.min(604,p+1),a=PG[p-1],b=p2<604?PG[p2]-1:6236,bas=AY[0][2].replace(/[\s ]*[٠-٩ﰀ-﷿-]+$/,'');
+ cur=hizbOf(a);curK=setK();const dk=dayKey(),dt=pgToday(),met=(S.pgLog[dk]||0)>=PPD;
+ $('rTitle').innerHTML=`${p<p2?'الصفحتان '+NUM(p)+'–'+NUM(p2):'الصفحة '+NUM(p)}<small>${juzLabel(cur)}</small>`;
+ $('rhook').innerHTML=`<b>${met?'أتممت ورد اليوم — وهاتان صفحتان إضافيتان':'ورد اليوم: صفحتان'}</b><br><small style="color:var(--mute)">اقرأ على مهل، ثم اضغط الزر في آخرهما. ولتثبيت دبوس عند موضعك، المس أي آية.</small>`;$('rhook').style.display='';
+ const QN=['الربع الأول','الربع الثاني','الربع الثالث','الربع الرابع'];let h='',lastPg=0;
+ for(let i=a;i<=b;i++){const [s,v,t]=AY[i-1];const pg=pageOf(i);
+  if(pg!==lastPg){h+=`<div class="mk">صفحة ${NUM(pg)}</div>`;lastPg=pg}
+  const qi=QT.indexOf(i);if(qi>=0&&i!==1)h+=`<div class="mk q">${qi%4===0?'بداية '+hizbName(qi/4+1):QN[qi%4]+' من '+hizbName(Math.floor(qi/4)+1)}</div>`;
+  if(v===1){h+=`<div class="sura">سورة ${esc(SUR[s-1][0])}<small>آياتها ${NUM(SUR[s-1][1])}</small></div>`;if(s!==1&&s!==9)h+=`<div class="bas">${bas}</div>`}
+  else if(i===a)h+=`<div class="mk">${esc(SUR[s-1][0])}</div>`;
+  h+=`<span class="ay" data-i="${i}">${t}${/[٠-٩ﰀ-﷿-]$/.test(t)?'':' '+ARN(v)}</span>${SJ.has(i)?' <span class="sj">سجدة تلاوة</span>':''} `}
+ $('mushaf').innerHTML=h;
+ $('finish').innerHTML=`<button class="go" id="doneBtn">${p<p2?'أتممتُ الصفحتين':'أتممتُ الصفحة'}</button><p>${dt>=PPD?`قرأت اليوم ${NUM(dt)} صفحات — زادك الله نوراً`:'اضغط بعد إتمام القراءة'}</p>`;
+ $('doneBtn').onclick=()=>finishPages(p,p2);
+ const hz=hizbOf(a);if(HZEND(hz)<=b){$('fx').style.display='';renderFx(hz,curK,!!S.seen[hz+'-'+curK])}else{$('fx').innerHTML='';$('fx').style.display='none'}
+ PGM=1;RA=a;RB=b;buildPL(a,b);fired=new Set(MS.map(m=>m[0]));qLit=0;lastPgSeen=null;setHG(0,false);markPin();
+ requestAnimationFrame(()=>{if(pendingPin&&pendingPin>=a&&pendingPin<=b){const el=document.querySelector(`.ay[data-i="${pendingPin}"]`);pendingPin=0;if(el){el.scrollIntoView({block:'center'});return}}pendingPin=0;scrollTo(0,0)})}
+function finishPages(p,p2){const dk=dayKey(),before=S.pgLog[dk]||0,l=[];for(let q=p;q<=p2;q++)l.push(q);creditPages(l,1);
+ const firstGoal=before<PPD&&(S.pgLog[dk]||0)>=PPD;if(firstGoal){const hr=new Date().getHours();if(hr>=3&&hr<7)S.dawn=(S.dawn||0)+1}
+ const a=PG[p-1],b=p2<604?PG[p2]-1:6236,hz=hizbOf(a);let lit=0;
+ if(HZEND(hz)<=b&&(!S.done[hz]||S.done[hz]==='prev')){S.done[hz]=dk;S.total=(S.total||0)+1;S.last=hz;delete S.pos[hz];lit=hz}
+ let full=false;if(p2>=604){S.khatmas++;S.done={};S.last=0;S.pgNext=1;full=true}else S.pgNext=p2+1;
+ const nb=checkBadges();save();if(S.remind.on)schedule();
+ if(full&&S.khatmas===100){go('mia');return}
+ const st=streak(),td=S.pgLog[dk]||0,k0=curK;
+ $('mc').innerHTML=`${firstGoal||full||lit?sparks():''}<div class="m">${lampSVG(1,'pgw')}</div><h2>${full?'ختمتَ القرآن الكريم!':firstGoal?'أتممت ورد اليوم':'زادك الله نوراً'}</h2>
+  <p>${full?'بلغت آخر المصحف — تقبّل الله منك، وتبدأ ختمتك التالية من الفاتحة.':`قرأت اليوم ${NUM(td)} ${td>10?'صفحة':'صفحات'} من كتاب الله.`}</p>
+  ${lit?`<p>وأوقدتَ قنديل ${hizbName(lit)} — فائدته تنتظرك.</p>`:''}
+  <p>${st>1?`سلسلتك: ${NUM(st)} ${st>10?'يوماً':'أيام'} متتالية.`:'عُد غداً ليتّصل النور.'}</p>${nb.length?`<div class="newb">وسام جديد: <b>${nb.join('، ')}</b></div>`:''}
+  <div class="r2"><button class="go" id="pgMore">${S.pgNext<604?'صفحتان إضافيتان':'الصفحة الأخيرة'}</button>${lit?'<button class="ghost" id="pgFx">افتح الفائدة</button>':''}<button class="ghost" id="pgHome">إلى اليوم</button></div>`;
+ $('modal').classList.add('on');$('pgMore').onclick=()=>{closeModal();openPages(S.pgNext)};$('pgHome').onclick=()=>{closeModal();go('today')};
+ const fb=$('pgFx');if(fb)fb.onclick=()=>{closeModal();S.seen[lit+'-'+k0]=S.seen[lit+'-'+k0]||dk;save();renderFx(lit,k0,true);$('fx').style.display='';$('fx').scrollIntoView({behavior:'smooth',block:'start'})}}
+
+// ---------- quizzes (bank in qbank.json, never listed to the user)
+let QB=null,QZ=null;const QL={e:'سهل',m:'متوسط',h:'صعب'},QPASS=4;
+const QR=s=>esc(s).replace(/⟦([^⟧]*)⟧/g,'<span class="qq">$1</span>');
+async function loadQB(){if(QB)return QB;try{QB=await (await fetch('qbank.json')).json()}catch(e){QB=null}return QB}
+function pickQ(lv){const pool=QB[lv],hist=S.qz.h[lv],keep=Math.min(hist.length,Math.max(0,pool.length-12));const recent=new Set(hist.slice(-keep));
+ let ids=[...pool.keys()].filter(i=>!recent.has(i));const out=[];while(out.length<5&&ids.length){const k=Math.floor(Math.random()*ids.length);out.push(ids.splice(k,1)[0])}
+ return out.map(id=>{const q=pool[id],o=q.slice(1).map((x,j)=>[x,j===0]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return {id,q:q[0],o}})}
+async function renderQuiz(){const b=$('qzBody');
+ if(!QZ){const s=S.qz;b.innerHTML=`<div class="sec"><h2>اختبر نفسك</h2><p>خمسة أسئلة قصيرة في كل اختبار، وتتبدّل الأسئلة في كل مرة. تنجح بأربع إجابات صحيحة من خمس.</p></div>
+  <div class="qlv">${['e','m','h'].map(k=>`<button data-l="${k}"><b>${QL[k]}</b><span>${{e:'عن سور القرآن وأنبيائه وآيات جزء عمّ',m:'معاني الكلمات وآيات المفصّل',h:'أعداد وأرقام ومواضع في المصحف كله'}[k]}</span>${s.b[k]?`<i>أفضل نتيجة: ${NUM(s.b[k])} من ٥</i>`:''}</button>`).join('')}</div>
+  <div class="stats" style="margin-top:16px">${[[s.n,'اختباراً أتممته'],[s.p,'اختباراً ناجحاً']].map(([v,l])=>`<div class="stat"><b>${v?NUM(v):'—'}</b><span>${l}</span></div>`).join('')}</div>
+  <p class="grace">أوسمة الاختبارات عند ١٠ و٣٠ و٥٠ و١٠٠ اختبار ناجح.</p>`;
+  b.querySelectorAll('[data-l]').forEach(x=>x.onclick=async()=>{x.disabled=true;if(!await loadQB()){toast('تعذّر تحميل الأسئلة');x.disabled=false;return}QZ={lv:x.dataset.l,qs:pickQ(x.dataset.l),i:0,ok:0,ans:null};renderQuiz();scrollTo(0,0)});return}
+ if(QZ.i>=QZ.qs.length){const ok=QZ.ok,pass=ok>=QPASS;b.innerHTML=`<div class="qres">${pass?sparks():''}<div class="m" style="width:84px;height:122px;margin:0 auto">${lampSVG(ok/5,'qz')}</div><h2>${NUM(ok)} من ٥</h2>
+   <p>${ok===5?'إجابات كاملة — ما شاء الله!':pass?'أحسنت، اختبار ناجح.':'لا بأس؛ كل اختبار يزيدك علماً. حاول مرة أخرى.'}</p>${QZ.nb&&QZ.nb.length?`<div class="newb">وسام جديد: <b>${QZ.nb.join('، ')}</b></div>`:''}
+   <div class="r2"><button class="go" id="qAgain">اختبار جديد (${QL[QZ.lv]})</button><button class="ghost" id="qLv">اختر مستوى آخر</button></div></div>`;
+  $('qAgain').onclick=()=>{QZ={lv:QZ.lv,qs:pickQ(QZ.lv),i:0,ok:0,ans:null};renderQuiz();scrollTo(0,0)};$('qLv').onclick=()=>{QZ=null;renderQuiz()};return}
+ const q=QZ.qs[QZ.i],an=QZ.ans;
+ b.innerHTML=`<div class="qtop"><span>${QL[QZ.lv]}</span><div class="goal">${QZ.qs.map((_,j)=>`<i class="${j<QZ.i?'f':''}"></i>`).join('')}</div><span>${NUM(QZ.i+1)} / ٥</span></div>
+  <div class="card qcard"><p class="qq0">${QR(q.q)}</p><div class="qop">${q.o.map(([t,c],j)=>`<button data-j="${j}"${an!==null?' disabled':''} class="${an===null?'':c?'ok':an===j?'no':''}">${QR(t)}</button>`).join('')}</div></div>
+  ${an!==null?`<p class="qfb ${q.o[an][1]?'ok':'no'}">${q.o[an][1]?'إجابة صحيحة':'الإجابة الصحيحة مظلّلة بالأخضر'}</p><div class="cta"><button class="go" id="qNext">${QZ.i<4?'السؤال التالي':'النتيجة'}</button></div>`:''}
+  <p style="text-align:center;margin-top:14px"><button class="ghost" id="qQuit">إنهاء الاختبار</button></p>`;
+ b.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>{if(QZ.ans!==null)return;QZ.ans=+x.dataset.j;if(q.o[QZ.ans][1])QZ.ok++;renderQuiz()});
+ const nx=$('qNext');if(nx)nx.onclick=()=>{QZ.i++;QZ.ans=null;if(QZ.i>=QZ.qs.length){const s=S.qz,h=s.h[QZ.lv];s.n++;if(QZ.ok>=QPASS)s.p++;s.b[QZ.lv]=Math.max(s.b[QZ.lv]||0,QZ.ok);for(const x of QZ.qs)h.push(x.id);if(h.length>400)s.h[QZ.lv]=h.slice(-400);QZ.nb=checkBadges();save()}renderQuiz();scrollTo(0,0)};
+ $('qQuit').onclick=()=>{QZ=null;renderQuiz()}}
+// ---------- 100 khatmas
+function renderMia(){if(!S.badges.k100){location.replace('#awsima');return}
+ $('miaBody').innerHTML=`${sparks()}<div class="mlamps">${[.6,1,.6].map((x,i)=>`<div>${lampSVG(x,'mia'+i)}</div>`).join('')}</div>
+  <h1>مئة ختمة</h1><p class="msub">مباركٌ عليك — ختمتَ كتاب الله مئة مرة.<br>هنيئاً لك صحبةُ القرآن، جعله الله شفيعاً لك يوم القيامة، ورفعك به درجات.</p>
+  <div class="dua"><p>اللَّهُمَّ اشْهَدْ بِأَنِّي خَتَمْتُ كِتَابَكَ مِئَةَ مَرَّةٍ عَابِدًا خَالِصًا لَكَ</p><p>اللَّهُمَّ اجْعَلْهَا سَبِيلًا لِي إِلَى الْجَنَّةِ<span class="pn">،</span> وَعِتْقًا مِنَ النَّارِ</p><p>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ. أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</p><p>اللَّهُمَّ إِنِّي عَبْدُكَ<span class="pn">،</span> ابْنُ عَبْدِكَ<span class="pn">،</span> ابْنُ أَمَتِكَ<span class="pn">،</span> نَاصِيَتِي بِيَدِكَ<span class="pn">،</span> مَاضٍ فِيَّ حُكْمُكَ<span class="pn">،</span> عَدْلٌ فِيَّ قَضَاؤُكَ<span class="pn">،</span> أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ<span class="pn">،</span> سَمَّيْتَ بِهِ نَفْسَكَ<span class="pn">،</span> أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ<span class="pn">،</span> أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ<span class="pn">،</span> أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ<span class="pn">،</span> أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي<span class="pn">،</span> وَنُورَ بَصَرِي<span class="pn">،</span> وَجِلَاءَ حُزْنِي<span class="pn">،</span> وَذَهَابَ هَمِّي</p></div>
+  <div class="r2"><button class="go" id="miaShare">شارك البشرى</button><a class="ghost btn" href="#today">إلى اليوم</a></div>`;
+ $('miaShare').onclick=()=>share('بفضل الله ختمتُ القرآن الكريم مئة مرة مع «قناديل الختمة». الحمد لله رب العالمين.')}
+
 // ---------- router
-const VIEWS=['today','khatma','awsima','fawaid','more','welcome','read','docview'];
+const VIEWS=['today','khatma','awsima','quiz','fawaid','more','welcome','read','docview','mia'];
 let lastView='',lastHash='today',curView='',curHash='',readHash='';
 function go(v){location.hash=v}
 function route(){if(!AY)return;closeModal();closeSheet();$('ayb').classList.remove('on');$('pop').classList.remove('on');$('toast').classList.remove('on');
  let h=location.hash.slice(1)||'today';
  if(!S.onboarded&&h!=='welcome'&&!['privacy','terms','credits','about'].includes(h)){location.replace('#welcome');return}
- const m=/^hizb-(\d+)$/.exec(h);let v=h;
- if(m&&+m[1]>=1&&+m[1]<=60)v='read';else if(DOCS[h])v='docview';else if(!VIEWS.includes(h)||h==='read'||h==='docview')v='today';
+ const m=/^hizb-(\d+)$/.exec(h),mp=/^pages-(\d+)$/.exec(h);let v=h;
+ if(m&&+m[1]>=1&&+m[1]<=60)v='read';else if(mp&&+mp[1]>=1&&+mp[1]<=604)v='read';else if(DOCS[h])v='docview';else if(!VIEWS.includes(h)||h==='read'||h==='docview')v='today';
  if(curHash!==h){lastView=curView;lastHash=curHash||'today';curView=v;curHash=h}if(v==='read')readHash=h;
  VIEWS.forEach(x=>$(x).classList.toggle('on',x===v));
  $('moreBack').hidden=!(v==='more'&&lastView==='read');
- $('tabs').hidden=(v==='read'||v==='welcome');
+ $('tabs').hidden=(v==='read'||v==='welcome'||v==='mia');
  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v==='read')renderRead(+m[1]);else{if(v!=='docview')scrollTo(0,0);
-  ({today:renderToday,khatma:renderKhatma,awsima:renderBadges,fawaid:renderFawaid,more:renderMore,welcome:()=>{W={step:0,mode:S.total||countDone()?'mid':'new',start:S.total||countDone()?nextHizb():1,target:isPg()?'pg':S.target||1};renderWelcome()},docview:()=>renderDoc(h)})[v]()}}
+ if(v==='read'){if(mp)renderPages(+mp[1]);else renderRead(+m[1])}else{if(v!=='docview')scrollTo(0,0);
+  ({today:renderToday,khatma:renderKhatma,awsima:renderBadges,quiz:renderQuiz,mia:renderMia,fawaid:renderFawaid,more:renderMore,welcome:()=>{W={step:0,mode:S.total||countDone()?'mid':'new',start:S.total||countDone()?nextHizb():1,target:isPg()?'pg':S.target||1};renderWelcome()},docview:()=>renderDoc(h)})[v]()}}
 addEventListener('hashchange',route);
 applyType();applyPaper();
 
